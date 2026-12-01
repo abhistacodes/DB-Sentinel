@@ -4,6 +4,11 @@ import json
 import psycopg
 from dotenv import load_dotenv
 
+from backend.recommendations.index_recommender import (
+    recommend_indexes,
+    print_recommendations
+)
+
 load_dotenv()
 DATABASE_URL = os.getenv("DATABASE_URL")
 
