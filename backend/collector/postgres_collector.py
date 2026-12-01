@@ -143,7 +143,6 @@ def initialize_storage():
             );
         """)
 
-
 def save_metrics(metrics):
     """Persist one metrics snapshot."""
 
