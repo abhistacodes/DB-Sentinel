@@ -114,7 +114,19 @@ def run_explain_analysis():
                 print(f"\n--- {query['name']} ---")
 
                 plan = fetch_execution_plan(cur, query)
+
+                print("\n--- Execution Plan ---")
                 print_plan(plan)
+
+                print("\n--- Index Recommendations ---")
+                recommendation_result = recommend_indexes(
+                    plan,
+                    query_name=query["name"]
+                )
+
+                print_recommendations(recommendation_result)
+
+
 
     print("\nExecution-plan analysis completed.")
     print("================================")
