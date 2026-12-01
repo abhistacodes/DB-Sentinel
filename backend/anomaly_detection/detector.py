@@ -3,6 +3,12 @@ import sqlite3
 from pathlib import Path
 import statistics
 
+from backend.anomaly_detection.storage import (
+    initialize_storage,
+    save_anomalies
+)
+
+
 DATABASE_PATH = (
     Path(__file__).resolve().parents[2]
     / "data"
@@ -137,6 +143,7 @@ def detect_anomalies():
 
             anomalies.append({
                 "metric": metric,
+                "source_timestamp": latest["timestamp"],
                 "current_value": current_value,
                 "baseline_mean": baseline_mean,
                 "z_score": z_score,
@@ -176,11 +183,15 @@ def print_report(anomalies):
 
 
 def run_detection():
+    initialize_storage()
+
     anomalies = detect_anomalies()
 
     if anomalies is not None:
         print_report(anomalies)
 
+        saved_count = save_anomalies(anomalies)
 
-if __name__ == "__main__":
-    run_detection()
+        print(
+            f"\nNew anomalies saved: {saved_count}"
+        )
