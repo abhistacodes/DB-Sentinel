@@ -2,8 +2,6 @@
 import sqlite3
 from pathlib import Path
 
-from streamlit import columns
-
 DATABASE_PATH = (
     Path(__file__).resolve().parents[2]
     / "data"
@@ -12,45 +10,43 @@ DATABASE_PATH = (
 
 
 def test_connection_spike():
-    """Inject a synthetic connection spike."""
+    """Insert a synthetic connection spike."""
 
     with sqlite3.connect(DATABASE_PATH) as conn:
 
-        # Read the most recent snapshot.
-        latest = conn.execute(
+        cursor = conn.execute(
             """
             SELECT *
             FROM postgres_metrics
             ORDER BY timestamp DESC
             LIMIT 1
             """
-        ).fetchone()
+        )
 
-        columns = [
+        all_columns = [
             description[0]
-            for description in conn.execute(
-            "SELECT * FROM postgres_metrics LIMIT 0"
-            ).description
+            for description in cursor.description
         ]
 
-        # Exclude the auto-generated primary key.
-        columns.remove("id")
+        latest = cursor.fetchone()
 
         if latest is None:
             raise RuntimeError("No metrics available.")
 
-        record = dict(zip(columns, latest))
+        # Build the record using all original columns.
+        record = dict(zip(all_columns, latest))
 
-        # Preserve the latest timestamp format.
+        # Exclude the auto-generated primary key.
+        columns = [
+            column for column in all_columns
+            if column != "id"
+        ]
+
+        # Create a synthetic latest observation.
         record["timestamp"] = "9999-12-31T23:59:59_TEST"
-
-        # Inject an artificial connection spike.
         record["total_connections"] = 1000
 
-        placeholders = ", ".join(
-            ["?"] * len(columns)
-        )
-
+        placeholders = ", ".join(["?"] * len(columns))
         column_names = ", ".join(
             f'"{column}"' for column in columns
         )
@@ -69,4 +65,3 @@ def test_connection_spike():
 
 if __name__ == "__main__":
     test_connection_spike()
-
