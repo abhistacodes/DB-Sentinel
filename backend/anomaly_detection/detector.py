@@ -3,10 +3,15 @@ import sqlite3
 from pathlib import Path
 import statistics
 
+from numpy.ma import anomalies
+from psycopg import rows
+
 from backend.anomaly_detection.storage import (
     initialize_storage,
     save_anomalies
 )
+
+from datetime import datetime
 
 
 DATABASE_PATH = (
@@ -57,10 +62,133 @@ def fetch_metrics():
             ORDER BY timestamp DESC
             LIMIT ?
             """,
-            (BASELINE_WINDOW + 1,)
+            (BASELINE_WINDOW + 2,)
         ).fetchall()
 
     return [dict(row) for row in rows]
+
+
+def calculate_rate_history(rows, metric):
+    """
+    Calculate historical interval rates from cumulative counters.
+
+    rows must be ordered newest first.
+    """
+
+    rate_history = []
+
+    for i in range(len(rows) - 1):
+
+        current = rows[i]
+        previous = rows[i + 1]
+
+        current_time = datetime.fromisoformat(
+            current["timestamp"]
+        )
+
+        previous_time = datetime.fromisoformat(
+            previous["timestamp"]
+        )
+
+        elapsed = (
+            current_time - previous_time
+        ).total_seconds()
+
+        if elapsed <= 0:
+            continue
+
+        if metric == "transactions_per_second":
+
+            difference = (
+                (current["commits"] - previous["commits"])
+                +
+                (current["rollbacks"] - previous["rollbacks"])
+            )
+
+        elif metric == "rollbacks_per_second":
+
+            difference = (
+                current["rollbacks"] - previous["rollbacks"]
+            )
+
+        else:
+            continue
+
+        # Skip intervals where PostgreSQL counters reset.
+        if difference < 0:
+            continue
+
+        rate_history.append({
+            "timestamp": current["timestamp"],
+            "value": difference / elapsed
+        })
+
+    return rate_history
+
+
+
+def detect_rate_anomalies(rows):
+    """Detect anomalies in transaction and rollback rates."""
+
+    rate_metrics = [
+        "transactions_per_second",
+        "rollbacks_per_second"
+    ]
+
+    anomalies = []
+
+    for metric in rate_metrics:
+
+        rate_history = calculate_rate_history(
+            rows,
+            metric
+        )
+
+        # One current interval plus MIN_HISTORY historical intervals.
+        if len(rate_history) < MIN_HISTORY + 1:
+            continue
+
+        current = rate_history[0]
+        history = rate_history[1:]
+
+        historical_values = [
+            item["value"] for item in history
+        ]
+
+        current_value = current["value"]
+
+        z_score, baseline_mean = calculate_z_score(
+            current_value,
+            historical_values
+        )
+
+        is_anomalous = z_score > Z_SCORE_THRESHOLD
+
+        # Rollback rates are concerning when unusually high.
+        # An unusually low rollback rate is not a problem.
+        if metric == "rollbacks_per_second":
+            is_anomalous = (
+                current_value > baseline_mean
+                and z_score > Z_SCORE_THRESHOLD
+            )
+
+        if is_anomalous:
+
+            severity = (
+                "HIGH" if z_score >= 4.0 else "MEDIUM"
+            )
+
+            anomalies.append({
+                "metric": metric,
+                "source_timestamp": current["timestamp"],
+                "current_value": current_value,
+                "baseline_mean": baseline_mean,
+                "z_score": z_score,
+                "severity": severity
+            })
+
+    return anomalies
+
 
 
 def calculate_z_score(value, historical_values):
@@ -150,7 +278,11 @@ def detect_anomalies():
                 "severity": severity
             })
 
+    rate_anomalies = detect_rate_anomalies(rows)
+    anomalies.extend(rate_anomalies)
+
     return anomalies
+
 
 
 def print_report(anomalies):
