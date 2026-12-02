@@ -195,3 +195,6 @@ def run_detection():
         print(
             f"\nNew anomalies saved: {saved_count}"
         )
+
+if __name__ == "__main__":
+    run_detection()
