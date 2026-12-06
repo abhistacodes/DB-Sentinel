@@ -118,4 +118,25 @@ def fetch_regressions(status=None, limit=50):
     return [dict(row) for row in rows]
 
 
+def update_regression_status(alert_id, new_status):
+    """Update an alert's lifecycle status."""
 
+    allowed_statuses = {"OPEN", "ACKNOWLEDGED", "RESOLVED"}
+    new_status = new_status.upper()
+
+    if new_status not in allowed_statuses:
+        raise ValueError(
+            f"Invalid status: {new_status}. "
+            f"Allowed statuses: {sorted(allowed_statuses)}"
+        )
+
+    with get_connection() as conn:
+        cursor = conn.execute("""
+            UPDATE query_performance_regressions
+            SET status = ?
+            WHERE id = ?
+        """, (new_status, alert_id))
+
+        conn.commit()
+
+    return cursor.rowcount
