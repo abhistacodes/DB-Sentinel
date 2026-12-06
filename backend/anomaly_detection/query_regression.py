@@ -4,6 +4,10 @@ import statistics
 from pathlib import Path
 from collections import defaultdict
 
+from backend.anomaly_detection.query_regression_storage import (
+    initialize_storage,
+    save_regressions,
+)
 
 DATABASE_PATH = (
     Path(__file__).resolve().parents[2]
