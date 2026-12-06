@@ -204,4 +204,10 @@ def run_detection():
         if len(observations) >= MIN_HISTORICAL_INTERVALS + 1
     )
 
+    print(f"Queries with sufficient intervals: {eligible_queries}")
     
+    print_report(regressions)
+    
+    saved_count = save_regressions(regressions)
+    
+    print(f"\nNew regression alerts saved: {saved_count}")
