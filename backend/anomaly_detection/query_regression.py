@@ -211,3 +211,7 @@ def run_detection():
     saved_count = save_regressions(regressions)
     
     print(f"\nNew regression alerts saved: {saved_count}")
+
+
+if __name__ == "__main__":
+    run_detection()
