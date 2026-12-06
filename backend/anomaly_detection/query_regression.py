@@ -190,25 +190,18 @@ def print_report(regressions):
 
 
 def run_detection():
-    rows = fetch_query_snapshots()
+    initialize_storage()
 
-    if not rows:
-        print("No query snapshots available.")
-        return
+    rows = fetch_query_snapshots()
+    regressions = detect_query_regressions(rows)
+
+    print(f"\nSnapshots loaded: {len(rows)}")
 
     intervals = calculate_query_intervals(rows)
-
-    eligible = sum(
-        len(observations) >= MIN_HISTORICAL_INTERVALS + 1
+    eligible_queries = sum(
+        1
         for observations in intervals.values()
+        if len(observations) >= MIN_HISTORICAL_INTERVALS + 1
     )
 
-    print(f"Snapshots loaded: {len(rows)}")
-    print(f"Queries with sufficient intervals: {eligible}")
-
-    regressions = detect_query_regressions(rows)
-    print_report(regressions)
-
-
-if __name__ == "__main__":
-    run_detection()
+    
