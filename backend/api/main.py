@@ -202,3 +202,43 @@ def update_regression_status(
             status_code=500,
             detail=f"Database update failed: {exc}"
         )
+
+
+
+@app.patch("/anomalies/{alert_id}/status")
+def update_anomaly_status(
+    alert_id: int,
+    payload: AlertStatusUpdate
+):
+    try:
+        with get_connection() as conn:
+            cursor = conn.execute("""
+                UPDATE detected_anomalies
+                SET status = ?
+                WHERE id = ?
+            """, (payload.status, alert_id))
+
+            if cursor.rowcount == 0:
+                raise HTTPException(
+                    status_code=404,
+                    detail=f"Anomaly alert {alert_id} not found."
+                )
+
+            conn.commit()
+
+            updated = conn.execute("""
+                SELECT id, metric, severity, status
+                FROM detected_anomalies
+                WHERE id = ?
+            """, (alert_id,)).fetchone()
+
+            return {
+                "message": "Anomaly alert status updated successfully.",
+                "data": dict(updated)
+            }
+
+    except sqlite3.Error as exc:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Database update failed: {exc}"
+        )
