@@ -19,6 +19,8 @@ app = FastAPI(
     version="1.0.0",
 )
 
+class AlertStatusUpdate(BaseModel):
+    status: Literal["OPEN", "ACKNOWLEDGED", "RESOLVED"]
 
 def get_connection():
     if not DATABASE_PATH.exists():
