@@ -4,6 +4,8 @@ import sqlite3
 
 from fastapi import FastAPI, HTTPException, Query
 
+from typing import Literal
+from pydantic import BaseModel
 
 DATABASE_PATH = (
     Path(__file__).resolve().parents[2]
