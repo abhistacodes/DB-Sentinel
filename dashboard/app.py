@@ -131,6 +131,27 @@ st.markdown("""
     TABLES AND DATAFRAMES
     ========================================== */
 
+    /* Table and dataframe containers */
+    
+    [data-testid="stDataFrame"],
+    [data-testid="stTable"] {
+    border: 1px solid var(--primary-color);
+    border-radius: 10px;
+    overflow: hidden;
+    }
+
+    /* Table wrapper */
+    [data-testid="stDataFrame"] > div,
+    [data-testid="stTable"] > div {
+    border-radius: 10px;
+    }
+
+    /* Dataframe toolbar */
+    [data-testid="stDataFrame"] button {
+    color: var(--text-color);
+    }
+
+
 
 </style>
 
