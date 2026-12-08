@@ -132,7 +132,7 @@ st.markdown("""
     ========================================== */
 
     /* Table and dataframe containers */
-    
+
     [data-testid="stDataFrame"],
     [data-testid="stTable"] {
     border: 1px solid var(--primary-color);
@@ -141,12 +141,14 @@ st.markdown("""
     }
 
     /* Table wrapper */
+
     [data-testid="stDataFrame"] > div,
     [data-testid="stTable"] > div {
     border-radius: 10px;
     }
 
     /* Dataframe toolbar */
+    
     [data-testid="stDataFrame"] button {
     color: var(--text-color);
     }
