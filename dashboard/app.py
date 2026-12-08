@@ -202,39 +202,39 @@ st.markdown("""
    SIDEBAR NAVIGATION
    ========================================== */
 
-/* Navigation labels */
-[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    /* Navigation labels */
+    [data-testid="stSidebar"] [data-testid="stRadio"] label {
     color: var(--text-color) !important;
     border-radius: 8px;
     padding: 7px 10px;
     transition: background-color 0.2s ease;
-}
+    }
 
-/* Navigation hover */
-[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+    /* Navigation hover */
+    [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
     background-color: var(--background-color);
-}
+    }
 
-/* Selected navigation item */
-[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {
+    /* Selected navigation item */
+    [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {
     background-color: color-mix(
         in srgb,
         var(--primary-color) 14%,
         var(--secondary-background-color)
     );
     font-weight: 700;
-}
+    }
 
-/* Radio indicator */
-[data-testid="stSidebar"] [data-testid="stRadio"] input {
+    /* Radio indicator */
+    [data-testid="stSidebar"] [data-testid="stRadio"] input {
     accent-color: var(--primary-color);
-}
+    }
 
-/* Sidebar captions */
-[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+    /* Sidebar captions */
+    [data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
     color: var(--text-color);
     opacity: 0.75;
-}
+    }
 
 
 </style>
