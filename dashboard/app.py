@@ -169,9 +169,6 @@ def has_error(data):
     return False
 
 
-def make_chart(fig, height=350):
-    
-
 
 # ==========================================================
 # SIDEBAR
