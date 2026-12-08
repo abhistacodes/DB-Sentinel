@@ -220,12 +220,12 @@ st.markdown("""
     /* Selected navigation item */
 
     [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {
-    background-color: color-mix(
-        in srgb,
-        var(--primary-color) 14%,
-        var(--secondary-background-color)
-    );
-    font-weight: 700;
+        background-color: color-mix(
+            in srgb,
+            var(--primary-color) 14%,
+            var(--secondary-background-color)
+        );
+        font-weight: 700;
     }
 
     /* Radio indicator */
