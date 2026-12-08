@@ -22,66 +22,66 @@ API_URL = "http://127.0.0.1:8000"
 # ==========================================================
 
 st.markdown("""
+
 <style>
+    /* Main application */
     .stApp {
-        background: #0b1120;
-        color: #e5e7eb;
+        background-color: var(--background-color);
+        color: var(--text-color);
     }
 
+    /* Sidebar */
     [data-testid="stSidebar"] {
-        background: #111827;
-        border-right: 1px solid #263247;
+        background-color: var(--secondary-background-color);
+        border-right: 1px solid var(--primary-color);
     }
 
     [data-testid="stHeader"] {
         background: transparent;
     }
 
+    /* Layout */
     .block-container {
         padding-top: 2rem;
         padding-bottom: 2rem;
         max-width: 1500px;
     }
 
-    h1, h2, h3 {
-        color: #f8fafc !important;
+    /* Headings */
+    h1, h2, h3, h4 {
+        color: var(--text-color) !important;
         font-weight: 650 !important;
     }
 
+    /* Metric cards */
     [data-testid="stMetric"] {
-        background: #151f32;
-        border: 1px solid #263650;
+        background-color: var(--secondary-background-color);
+        border: 1px solid var(--primary-color);
         padding: 18px;
         border-radius: 12px;
     }
 
-    [data-testid="stMetricLabel"] {
-        color: #9caec6 !important;
-    }
-
+    [data-testid="stMetricLabel"],
     [data-testid="stMetricValue"] {
-        color: #f8fafc !important;
+        color: var(--text-color) !important;
     }
 
+    /* Containers */
     div[data-testid="stVerticalBlockBorderWrapper"] {
-        border-color: #263650 !important;
+        border-color: var(--primary-color) !important;
         border-radius: 12px;
     }
 
+    /* Buttons */
     div.stButton > button {
         border-radius: 8px;
         font-weight: 600;
-        border: 1px solid #334b70;
     }
 
-    div.stButton > button[kind="primary"] {
-        background: #2563eb;
-        color: white;
-    }
-
+    /* Hero section */
     .hero {
-        background: linear-gradient(120deg, #17243b, #111827);
-        border: 1px solid #2b3d5b;
+        background: var(--secondary-background-color);
+        border: 1px solid var(--primary-color);
         padding: 25px 28px;
         border-radius: 14px;
         margin-bottom: 25px;
@@ -90,37 +90,43 @@ st.markdown("""
     .hero-title {
         font-size: 30px;
         font-weight: 750;
-        color: #f8fafc;
+        color: var(--text-color);
     }
 
     .hero-subtitle {
-        color: #9caec6;
+        color: var(--text-color);
+        opacity: 0.75;
         font-size: 14px;
         margin-top: 6px;
     }
 
+    /* Section labels */
     .section-label {
-        color: #94a3b8;
+        color: var(--text-color);
+        opacity: 0.7;
         font-size: 12px;
         font-weight: 700;
         letter-spacing: 1.5px;
         margin-bottom: 10px;
     }
 
+    /* Status indicators */
     .status-ok {
-        color: #34d399;
+        color: #059669;
         font-weight: 650;
     }
 
     .status-error {
-        color: #fb7185;
+        color: #dc2626;
         font-weight: 650;
     }
 
     hr {
-        border-color: #263247;
+        border-color: var(--primary-color);
+        opacity: 0.35;
     }
 </style>
+
 """, unsafe_allow_html=True)
 
 
