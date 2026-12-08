@@ -125,6 +125,10 @@ st.markdown("""
         border-color: var(--primary-color);
         opacity: 0.35;
     }
+
+
+
+    
 </style>
 
 """, unsafe_allow_html=True)
