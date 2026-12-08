@@ -205,10 +205,10 @@ st.markdown("""
     /* Navigation labels */
 
     [data-testid="stSidebar"] [data-testid="stRadio"] label {
-    color: var(--text-color) !important;
-    border-radius: 8px;
-    padding: 7px 10px;
-    transition: background-color 0.2s ease;
+        color: var(--text-color) !important;
+        border-radius: 8px;
+        padding: 7px 10px;
+        transition: background-color 0.2s ease;
     }
 
     /* Navigation hover */
