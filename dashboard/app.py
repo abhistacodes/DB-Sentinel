@@ -203,6 +203,7 @@ st.markdown("""
    ========================================== */
 
     /* Navigation labels */
+
     [data-testid="stSidebar"] [data-testid="stRadio"] label {
     color: var(--text-color) !important;
     border-radius: 8px;
@@ -211,11 +212,13 @@ st.markdown("""
     }
 
     /* Navigation hover */
+
     [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
     background-color: var(--background-color);
     }
 
     /* Selected navigation item */
+
     [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {
     background-color: color-mix(
         in srgb,
@@ -226,11 +229,13 @@ st.markdown("""
     }
 
     /* Radio indicator */
+
     [data-testid="stSidebar"] [data-testid="stRadio"] input {
     accent-color: var(--primary-color);
     }
 
     /* Sidebar captions */
+    
     [data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
     color: var(--text-color);
     opacity: 0.75;
