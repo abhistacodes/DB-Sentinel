@@ -170,30 +170,7 @@ def has_error(data):
 
 
 def make_chart(fig, height=350):
-    fig.update_layout(
-        template="plotly_dark",
-        height=height,
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        margin=dict(l=10, r=10, t=55, b=10),
-        font=dict(color="#cbd5e1"),
-        legend=dict(
-            orientation="h",
-            yanchor="bottom",
-            y=1.02,
-            xanchor="right",
-            x=1
-        ),
-        hovermode="x unified"
-    )
-
-    fig.update_xaxes(showgrid=False)
-    fig.update_yaxes(
-        gridcolor="#263247",
-        zerolinecolor="#263247"
-    )
-
-    st.plotly_chart(fig, use_container_width=True)
+    
 
 
 # ==========================================================
