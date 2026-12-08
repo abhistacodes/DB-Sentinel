@@ -235,12 +235,33 @@ st.markdown("""
     }
 
     /* Sidebar captions */
-    
+
     [data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
     color: var(--text-color);
     opacity: 0.75;
     }
 
+    /* ==========================================
+   SELECTBOXES AND INPUTS
+   ========================================== */
+
+    .stSelectbox label,
+    .stTextInput label,
+    .stRadio label {
+        color: var(--text-color) !important;
+    }
+
+    [data-baseweb="select"] > div {
+        background-color: var(--secondary-background-color);
+        border-color: var(--primary-color);
+        color: var(--text-color);
+    }
+
+    /* Input focus */
+    [data-baseweb="select"]:focus-within {
+        outline: 2px solid var(--primary-color);
+        outline-offset: 2px;
+    }
 
 </style>
 
