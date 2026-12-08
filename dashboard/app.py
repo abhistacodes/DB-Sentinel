@@ -154,6 +154,45 @@ st.markdown("""
     }
 
 
+    /* ==========================================
+    BUTTONS
+    ========================================== */
+
+    /* General buttons */
+    .stButton > button {
+    background-color: var(--secondary-background-color);
+    color: var(--text-color) !important;
+    border: 1px solid var(--primary-color);
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    }
+
+    /* Button hover */
+    .stButton > button:hover {
+    border-color: var(--primary-color);
+    filter: brightness(0.94);
+    }
+
+    /* Primary buttons */
+    .stButton > button[kind="primary"] {
+    background-color: var(--primary-color);
+    color: white !important;
+    border: 1px solid var(--primary-color);
+    }
+
+    /* Primary button hover */
+    .stButton > button[kind="primary"]:hover {
+    filter: brightness(1.12);
+    }
+
+    /* Keyboard focus */
+    .stButton > button:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
+    }
+
+
 
 </style>
 
