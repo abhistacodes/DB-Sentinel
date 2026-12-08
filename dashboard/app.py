@@ -170,6 +170,37 @@ def has_error(data):
 
 
 
+def make_chart(fig, height=350):
+
+    # Detect the configured Streamlit theme
+    theme = st.get_option("theme.base")
+
+    if theme == "light":
+        plotly_template = "plotly_white"
+        grid_color = "#e5e7eb"
+    else:
+        plotly_template = "plotly_dark"
+        grid_color = "#263247"
+
+    fig.update_layout(
+        template=plotly_template,
+        height=height,
+        margin=dict(l=10, r=10, t=55, b=10),
+        hovermode="x unified"
+    )
+
+    fig.update_xaxes(showgrid=False)
+
+    fig.update_yaxes(
+        gridcolor=grid_color,
+        zerolinecolor=grid_color
+    )
+
+    st.plotly_chart(
+        fig,
+        use_container_width=True
+    )
+
 
 # ==========================================================
 # SIDEBAR
