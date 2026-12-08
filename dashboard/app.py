@@ -237,8 +237,8 @@ st.markdown("""
     /* Sidebar captions */
 
     [data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
-    color: var(--text-color);
-    opacity: 0.75;
+        color: var(--text-color);
+        opacity: 0.75;
     }
 
     /* ==========================================
@@ -258,7 +258,7 @@ st.markdown("""
     }
 
     /* Input focus */
-    
+
     [data-baseweb="select"]:focus-within {
         outline: 2px solid var(--primary-color);
         outline-offset: 2px;
