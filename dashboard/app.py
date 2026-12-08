@@ -214,7 +214,7 @@ st.markdown("""
     /* Navigation hover */
 
     [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
-    background-color: var(--background-color);
+        background-color: var(--background-color);
     }
 
     /* Selected navigation item */
