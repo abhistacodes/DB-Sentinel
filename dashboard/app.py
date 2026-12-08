@@ -258,6 +258,7 @@ st.markdown("""
     }
 
     /* Input focus */
+    
     [data-baseweb="select"]:focus-within {
         outline: 2px solid var(--primary-color);
         outline-offset: 2px;
