@@ -231,7 +231,7 @@ st.markdown("""
     /* Radio indicator */
 
     [data-testid="stSidebar"] [data-testid="stRadio"] input {
-    accent-color: var(--primary-color);
+        accent-color: var(--primary-color);
     }
 
     /* Sidebar captions */
