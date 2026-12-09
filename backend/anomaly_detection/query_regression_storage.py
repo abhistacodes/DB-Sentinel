@@ -264,17 +264,17 @@ def update_regression_status(alert_id, new_status):
     return cursor.rowcount
 
 
-def get_active_regression_identities():
-    """Return identities of all currently active incidents."""
-
+def get_active_regression_records():
+    """Return active incidents with their original baseline."""
     with get_connection() as conn:
         rows = conn.execute("""
-            SELECT DISTINCT dbid, userid, queryid
+            SELECT
+                dbid,
+                userid,
+                queryid,
+                baseline_mean_ms
             FROM query_performance_regressions
             WHERE incident_active = 1
         """).fetchall()
 
-    return [
-        (row["dbid"], row["userid"], row["queryid"])
-        for row in rows
-    ]
+    return [dict(row) for row in rows]
