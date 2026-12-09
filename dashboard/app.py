@@ -4,6 +4,8 @@ import pandas as pd
 import streamlit as st
 import plotly.express as px
 
+from streamlit_autorefresh import st_autorefresh
+
 # ==========================================================
 # CONFIGURATION
 # ==========================================================
