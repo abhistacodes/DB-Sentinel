@@ -262,3 +262,19 @@ def update_regression_status(alert_id, new_status):
         conn.commit()
 
     return cursor.rowcount
+
+
+def get_active_regression_identities():
+    """Return identities of all currently active incidents."""
+
+    with get_connection() as conn:
+        rows = conn.execute("""
+            SELECT DISTINCT dbid, userid, queryid
+            FROM query_performance_regressions
+            WHERE incident_active = 1
+        """).fetchall()
+
+    return [
+        (row["dbid"], row["userid"], row["queryid"])
+        for row in rows
+    ]
