@@ -243,14 +243,19 @@ def print_report(regressions):
 
 
 def run_detection():
+
     initialize_storage()
 
     rows = fetch_query_snapshots()
+
     regressions = detect_query_regressions(rows)
+
+    recovered = detect_recovered_queries(rows)
 
     print(f"\nSnapshots loaded: {len(rows)}")
 
     intervals = calculate_query_intervals(rows)
+
     eligible_queries = sum(
         1
         for observations in intervals.values()
@@ -258,13 +263,15 @@ def run_detection():
     )
 
     print(f"Queries with sufficient intervals: {eligible_queries}")
-    
+
     print_report(regressions)
-    
+
     saved_count = save_regressions(regressions)
-    
-    print(f"\nNew regression alerts saved: {saved_count}")
 
+    recovered_count = mark_recovered(
+        recovered,
+        rows[-1]["timestamp"] if rows else None
+    ) if recovered else 0
 
-if __name__ == "__main__":
-    run_detection()
+    print(f"\nNew regression incidents: {saved_count}")
+    print(f"Recovered incidents: {recovered_count}")
