@@ -22,6 +22,8 @@ MIN_HISTORICAL_INTERVALS = 5
 REGRESSION_MULTIPLIER = 2.0
 ZSCORE_THRESHOLD = 3.0
 
+RECOVERY_MULTIPLIER = 1.5
+RECOVERY_CONFIRMATION_INTERVALS = 5
 
 def fetch_query_snapshots():
     """Fetch stored query snapshots in collection order."""
