@@ -162,47 +162,38 @@ def detect_query_regressions(rows):
     return regressions
 
 
+
 def detect_recovered_queries(rows):
     """
-    Detect active regression incidents whose queries have
-    returned to normal performance.
+    Detect active incidents that have returned to normal
+    for five consecutive performance intervals.
     """
-
     intervals = calculate_query_intervals(rows)
-
-    active_identities = get_active_regression_identities()
+    active_records = get_active_regression_records()
 
     recovered = []
 
-    for identity in active_identities:
+    for incident in active_records:
+        identity = (
+            incident["dbid"],
+            incident["userid"],
+            incident["queryid"],
+        )
+
+        baseline_mean = incident["baseline_mean_ms"]
 
         observations = intervals.get(identity, [])
 
         if len(observations) < RECOVERY_CONFIRMATION_INTERVALS:
             continue
 
-        recent = observations[-RECOVERY_CONFIRMATION_INTERVALS:]
-
-        baseline = [
-            item["average_ms"]
-            for item in observations[
-                :-(RECOVERY_CONFIRMATION_INTERVALS)
-            ]
-        ]
-
-        if len(baseline) < MIN_HISTORICAL_INTERVALS:
-            continue
-
-        baseline_mean = statistics.mean(
-            baseline[-MIN_HISTORICAL_INTERVALS:]
-        )
-
         if baseline_mean <= 0:
             continue
 
+        recent = observations[-RECOVERY_CONFIRMATION_INTERVALS:]
+
         consistently_normal = all(
-            item["average_ms"]
-            <= baseline_mean * RECOVERY_MULTIPLIER
+            item["average_ms"] <= baseline_mean * RECOVERY_MULTIPLIER
             for item in recent
         )
 
@@ -210,6 +201,7 @@ def detect_recovered_queries(rows):
             recovered.append(identity)
 
     return recovered
+
 
 def print_report(regressions):
     """Print detected query regressions."""
