@@ -7,6 +7,8 @@ from collections import defaultdict
 from backend.anomaly_detection.query_regression_storage import (
     initialize_storage,
     save_regressions,
+    mark_recovered,
+    get_active_regression_identities,
 )
 
 DATABASE_PATH = (
