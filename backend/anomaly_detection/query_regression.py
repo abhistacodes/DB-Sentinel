@@ -8,7 +8,7 @@ from backend.anomaly_detection.query_regression_storage import (
     initialize_storage,
     save_regressions,
     mark_recovered,
-    get_active_regression_identities,
+    get_active_regression_records,
 )
 
 DATABASE_PATH = (
