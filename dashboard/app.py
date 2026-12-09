@@ -17,6 +17,16 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
+# ==========================================================
+# AUTOMATIC DASHBOARD REFRESH
+# ==========================================================
+
+refresh_count = st_autorefresh(
+    interval=10_000,  # 10 seconds
+    limit=None,
+    key="db_sentinel_autorefresh"
+)
+
 API_URL = "http://127.0.0.1:8000"
 
 # ==========================================================
