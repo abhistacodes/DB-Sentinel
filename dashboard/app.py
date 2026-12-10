@@ -688,12 +688,14 @@ elif page == "Query Regressions":
 
             high = len(df[df["severity"] == "HIGH"])
             open_count = len(df[df["status"] == "OPEN"])
+            recovered_count = len(df[df["status"] == "RECOVERED"])
 
-            c1, c2, c3 = st.columns(3)
+            c1, c2, c3, c4 = st.columns(4)
 
-            c1.metric("Total Regressions", len(df))
+            c1.metric("Total Incidents", len(df))
             c2.metric("High Severity", high)
-            c3.metric("Open Alerts", open_count)
+c3.metric("Open Alerts", open_count)
+c4.metric("Recovered", recovered_count)
 
             st.divider()
 

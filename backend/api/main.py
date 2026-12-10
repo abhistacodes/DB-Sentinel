@@ -136,7 +136,7 @@ def get_regressions(
     limit: int = Query(default=50, ge=1, le=1000),
 ):
     if status and status.upper() not in {
-        "OPEN", "ACKNOWLEDGED", "RESOLVED"
+        "OPEN", "ACKNOWLEDGED", "RESOLVED", "RECOVERED"
     }:
         raise HTTPException(
             status_code=400,
