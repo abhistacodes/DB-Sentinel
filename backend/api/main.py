@@ -206,7 +206,6 @@ def update_regression_status(
             detail=f"Database update failed: {exc}"
         )
 
-
 @app.patch("/anomalies/{alert_id}/status")
 def update_anomaly_status(
     alert_id: int,
