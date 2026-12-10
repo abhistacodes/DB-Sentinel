@@ -694,8 +694,8 @@ elif page == "Query Regressions":
 
             c1.metric("Total Incidents", len(df))
             c2.metric("High Severity", high)
-c3.metric("Open Alerts", open_count)
-c4.metric("Recovered", recovered_count)
+            c3.metric("Open Alerts", open_count)
+            c4.metric("Recovered", recovered_count)
 
             st.divider()
 
