@@ -400,9 +400,11 @@ st.markdown("""
 <div class="hero">
     <div class="hero-title">🛡️ DB Sentinel</div>
     <div class="hero-subtitle">
+
         Database Performance Monitoring &nbsp;·&nbsp;
         Statistical Anomaly Detection &nbsp;·&nbsp;
         Query Regression Analysis
+        
     </div>
 </div>
 """, unsafe_allow_html=True)
