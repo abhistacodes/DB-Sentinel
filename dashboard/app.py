@@ -195,7 +195,7 @@ st.markdown("""
     color: white !important;
     border: 1px solid var(--primary-color);
     }
-    
+
 
     /* Primary button hover */
 
@@ -312,6 +312,7 @@ def api_patch(endpoint, payload):
 
     except requests.RequestException as exc:
         return {"error": str(exc)}
+
 
 
 def has_error(data):
