@@ -195,6 +195,7 @@ st.markdown("""
     color: white !important;
     border: 1px solid var(--primary-color);
     }
+    
 
     /* Primary button hover */
 
