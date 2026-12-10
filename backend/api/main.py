@@ -207,7 +207,6 @@ def update_regression_status(
         )
 
 
-
 @app.patch("/anomalies/{alert_id}/status")
 def update_anomaly_status(
     alert_id: int,
