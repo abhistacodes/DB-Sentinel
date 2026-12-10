@@ -267,3 +267,6 @@ def run_detection():
 
     print(f"\nNew regression incidents: {saved_count}")
     print(f"Recovered incidents: {recovered_count}")
+
+if __name__ == "__main__":
+    run_detection()
