@@ -140,7 +140,10 @@ def get_regressions(
     }:
         raise HTTPException(
             status_code=400,
-            detail="Invalid status. Use OPEN, ACKNOWLEDGED or RESOLVED.",
+            detail=(
+                "Invalid status. Use OPEN, ACKNOWLEDGED, "
+                "RESOLVED or RECOVERED."
+            ),
         )
 
     if status:
