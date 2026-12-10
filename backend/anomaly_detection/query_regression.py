@@ -234,6 +234,7 @@ def print_report(regressions):
     print("\n================================")
 
 
+
 def run_detection():
 
     initialize_storage()
