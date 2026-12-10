@@ -404,7 +404,7 @@ st.markdown("""
         Database Performance Monitoring &nbsp;·&nbsp;
         Statistical Anomaly Detection &nbsp;·&nbsp;
         Query Regression Analysis
-        
+
     </div>
 </div>
 """, unsafe_allow_html=True)
@@ -479,6 +479,7 @@ if page == "System Overview":
             c6.metric("Total Commits", metrics["commits"])
             c7.metric("Total Rollbacks", metrics["rollbacks"])
             c8.metric("Deadlocks", metrics["deadlocks"])
+            
 
     st.divider()
 
