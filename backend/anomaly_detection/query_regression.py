@@ -93,6 +93,7 @@ def calculate_query_intervals(rows):
     return intervals
 
 
+
 def detect_query_regressions(rows):
     """Identify queries with statistically significant slowdowns."""
 
