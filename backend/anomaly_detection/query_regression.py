@@ -1,6 +1,7 @@
 
 import sqlite3
 import statistics
+import re
 from pathlib import Path
 from collections import defaultdict
 
@@ -94,6 +95,45 @@ def calculate_query_intervals(rows):
 
 
 
+def is_ignored_query(query):
+    """Identify transaction-control and internal monitoring queries."""
+
+    if not query:
+        return True
+
+    normalized = query.strip().lower()
+
+    transaction_commands = (
+        "begin",
+        "start transaction",
+        "commit",
+        "end",
+        "rollback",
+        "savepoint",
+        "release",
+        "prepare transaction",
+        "commit prepared",
+        "rollback prepared",
+    )
+
+    if re.match(
+        r"^(?:" + "|".join(
+            re.escape(command) for command in transaction_commands
+        ) + r")\\b",
+        normalized,
+    ):
+        return True
+
+    internal_views = (
+        "pg_stat_activity",
+        "pg_stat_database",
+        "pg_stat_statements",
+        "pg_locks",
+    )
+
+    return any(view in normalized for view in internal_views)
+
+
 def detect_query_regressions(rows):
     """Identify queries with statistically significant slowdowns."""
 
@@ -109,6 +149,10 @@ def detect_query_regressions(rows):
             -(MIN_HISTORICAL_INTERVALS + 1):-1
         ]
         current = observations[-1]
+
+        # Ignore transaction-control and internal monitoring queries.
+        if is_ignored_query(current["query"]):
+            continue
 
         baseline_values = [
             item["average_ms"]
