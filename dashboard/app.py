@@ -396,18 +396,29 @@ with st.sidebar:
 # HEADER
 # ==========================================================
 
-st.markdown("""
-<div class="hero">
-    <div class="hero-title">🛡️ DB Sentinel</div>
-    <div class="hero-subtitle">
 
-        Database Performance Monitoring &nbsp;·&nbsp;
-        Statistical Anomaly Detection &nbsp;·&nbsp;
-        Query Regression Analysis
+# ==========================================================
+# HEADER
+# ==========================================================
 
+st.markdown(
+    """
+    <div class="hero">
+        <div class="hero-title">🛡️ DB Sentinel</div>
+        <div class="hero-subtitle">
+            Database Performance Monitoring
+            &nbsp;·&nbsp;
+            Statistical Anomaly Detection
+            &nbsp;·&nbsp;
+            Query Regression Analysis
+        </div>
     </div>
-</div>
-""", unsafe_allow_html=True)
+    """,
+    unsafe_allow_html=True,
+)
+
+# API health indicator
+
 
 # API health indicator
 health = api_get("/health")
