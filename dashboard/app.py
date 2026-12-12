@@ -417,8 +417,6 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# API health indicator
-
 
 # API health indicator
 health = api_get("/health")
