@@ -119,7 +119,7 @@ def is_ignored_query(query):
     if re.match(
         r"^(?:" + "|".join(
             re.escape(command) for command in transaction_commands
-        ) + r")\\b",
+        ) + r")\b",
         normalized,
     ):
         return True
