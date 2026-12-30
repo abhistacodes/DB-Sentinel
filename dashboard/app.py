@@ -8,6 +8,7 @@ from streamlit_autorefresh import st_autorefresh
 
 # ===========================================================
 # CONFIGURATION
+# ==========================================================
 
 
 st.set_page_config(
