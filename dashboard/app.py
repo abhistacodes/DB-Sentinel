@@ -6,9 +6,9 @@ import plotly.express as px
 
 from streamlit_autorefresh import st_autorefresh
 
-# ==========================================================
+
 # CONFIGURATION
-# ==========================================================
+
 
 st.set_page_config(
     page_title="DB Sentinel | Database Observability",
